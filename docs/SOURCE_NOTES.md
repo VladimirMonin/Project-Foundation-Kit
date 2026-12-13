@@ -91,6 +91,32 @@ no private GUI skill/application material is bundled, and no new skill or runtim
 dependency is added. New AD definitions do not constitute executed model trials;
 practical qualification remains separate from this documentation/package release.
 
+## Deep code research and tool-agnostic UX guidance, 0.6.0
+
+The direct request makes the pack contract explicitly eleven named `pf-*` skills.
+The new `pf-deep-research` is a clean portable adaptation of a read-only codebase
+research methodology: a nine-stage loop from clarifying the question through object
+and impact maps, tracing and root causes to independent checking, synthesis and a
+bounded stop. It is conditional (complex or risky areas before editing or planning),
+never edits code and does not replace `pf-plan` for small obvious fixes. Private
+defect logs, internal evaluation runs, machine paths and agent-runtime specifics are
+excluded; the skill reuses the kit's single rule owners (lifecycle, quality,
+change-impact and the research template) instead of importing a second canon.
+The `pf-plan` route and the optional AGENTS template line only point to it.
+
+The `pf-ui-design` additions (`ux-spec-and-core`, `ux-visual-copy-audit`) are
+tool-agnostic references — surface classification, a `UI Spec` contract, a
+visual/copy audit with three review lenses and severity-graded blockers — and the
+skill remains the single UI entry rather than a second competing UI skill. Their
+wording paraphrases general UX principles from four open donor repositories:
+`wondelai/skills`, `pbakaus/impeccable`, `jakubkrehel/skills` and
+`carlsz/ux-agent-skills` (MIT / Apache-2.0). Nothing is copied verbatim; no donor
+package, validation script or runtime is included. Exact pinned sources, recipients
+and license details are recorded in [UPSTREAM](../pack/UPSTREAM.md) and
+[THIRD_PARTY_NOTICES](../pack/THIRD_PARTY_NOTICES.md). Practical qualification of
+both additions on real development remains the user's work, separate from this
+documentation release.
+
 ## Distribution
 
 No private source paths, personal contacts, session records, environment files, databases, logs or source-product code are included. No complete third-party skill package is redistributed; selected adapted portions retain their notices. The owner's material is distributed under [MIT](../LICENSE), with the Caveman adaptation retaining its separate [Apache-2.0 license](../pack/skills/pf-caveman/LICENSE) and applicable notices. Linked products and primary Django/React/W3C/Qt documentation retain their own licenses. Those technical docs are references and original summaries, not bulk copied text/code/assets. MIT ECC does not relicense Qt documentation.

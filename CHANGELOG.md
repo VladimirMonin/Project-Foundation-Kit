@@ -1,8 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 · 2026-12-13
 
-### 0.5.1
+- Add the eleventh named `pf-*` skill, conditional read-only [pf-deep-research](pack/skills/pf-deep-research/SKILL.md): a nine-stage evidence loop (clarify → object map → impact map → tracing → root causes → impact assessment → independent check → synthesis → stop) for complex or risky code areas before editing or planning. It never edits code and does not replace `pf-plan` for small obvious fixes; it links directly to the single owners [lifecycle](pack/references/lifecycle.md), [quality](pack/references/quality.md), [change-impact](pack/references/methods/change-impact.md) and the [research form](pack/templates/documents/research.md.tmpl), with three references on subject/impact maps, evidence/confidence and interview routing/report.
+- Route `pf-plan` step 5 to `pf-deep-research` for complex or risky areas and add an optional `{{deep_research_route_or_remove_if_not_needed}}` line next to the UI route in [AGENTS.md.tmpl](pack/templates/AGENTS.md.tmpl).
+- Keep [pf-ui-design](pack/skills/pf-ui-design/SKILL.md) as the single UI skill and fold in two tool-agnostic references: [ux-spec-and-core](pack/skills/pf-ui-design/references/ux-spec-and-core.md) (surface classification `app`/`site` × `web-flex`/`native-strict` × RU/EN/RU+EN × dark/light/both, tool-agnostic `UI Spec` contract with layout tree, semantic tokens, exact copy and five states, four-point pre-check, hard bans, UX heuristics and platform profiles) and [ux-visual-copy-audit](pack/skills/pf-ui-design/references/ux-visual-copy-audit.md) (grid/Cyrillic width reserve, RU+EN rules, light/dark themes, icon/tooltip/copy roles, three-lens UX audit, severity 0–4 and `[Layer/Frame] -> [Problem] -> [Fix]` blockers at levels 3–4). Donor attribution is paraphrased, non-verbatim, to `wondelai/skills`, `pbakaus/impeccable`, `jakubkrehel/skills` and `carlsz/ux-agent-skills` (MIT / Apache-2.0), recorded in [UPSTREAM](pack/UPSTREAM.md) and [THIRD_PARTY_NOTICES](pack/THIRD_PARTY_NOTICES.md).
+- Enforce the exact eleven named `pf-*` skills in the checker and update tests: 48/48 unit tests, `--pack` checker 93 resources exit 0, plus a contamination sentinel test over `pf-deep-research` and `ux-*` references (no private machine/session markers).
+- Document three installation and agent-discovery routes (project with explicit reading, project with client auto-discovery, machine-global) in both READMEs, with an explicit warning against copying individual `pack/skills/pf-*` folders into shared skill directories.
+
+### 0.5.1 clarifications (commit 383baf2, released as part of 0.6.0)
 
 - Reconcile a late failure with the repaired candidate and applicable proof of the same requirement; a different candidate alone neither reopens a defect nor proves it closed. Preserve the original failure.
 - Scope deliberately cleared UI selection to the user's actual context. Let the accepted product contract decide whether query/tab/folder/resource navigation retains that scope or starts another.

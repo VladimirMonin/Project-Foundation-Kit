@@ -334,3 +334,15 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## UX-design donor attribution — 0.6.0
+
+Four donor repositories ([wondelai/skills](https://github.com/wondelai/skills),
+[pbakaus/impeccable](https://github.com/pbakaus/impeccable),
+[jakubkrehel/skills](https://github.com/jakubkrehel/skills) and
+[carlsz/ux-agent-skills](https://github.com/carlsz/ux-agent-skills); MIT /
+Apache-2.0) informed the paraphrased, non-verbatim `UI Spec` and UX-audit
+references in [ux-spec-and-core.md](skills/pf-ui-design/references/ux-spec-and-core.md)
+and [ux-visual-copy-audit.md](skills/pf-ui-design/references/ux-visual-copy-audit.md).
+No verbatim files, validation scripts or third-party packages are bundled. The
+PFK MIT license does not relicense those upstream repositories.

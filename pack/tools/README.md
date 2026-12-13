@@ -133,9 +133,9 @@ path/code/severity/message, `translations`, `external_links_not_checked`, `limit
 - **1** — ошибки выбранных документов; исправить свою действительную delta.
 - **2** — input/dependency/usage failure; не считать пустым успехом.
 
-`--pack` проверяет ровно десять именованных навыков: `pf-bootstrap`, `pf-plan`, `pf-maintain`,
-`pf-quality`, `pf-guides`, `pf-ui-design`, `pf-command-first`, `pf-retrospective`,
-`pf-memory-inventory`, `pf-caveman`, их name/resource links, native
+`--pack` проверяет ровно одиннадцать именованных навыков: `pf-bootstrap`, `pf-plan`,
+`pf-deep-research`, `pf-maintain`, `pf-quality`, `pf-guides`, `pf-ui-design`,
+`pf-command-first`, `pf-retrospective`, `pf-memory-inventory`, `pf-caveman`, их name/resource links, native
 Markdown и `.base`, наличие/UTF-8 templates. Отсутствие любого именованного каталога
 или его `SKILL.md`, лишний каталог либо подмена имени дают exit2.
 

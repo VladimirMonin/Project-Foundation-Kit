@@ -95,7 +95,7 @@ class FoundationChecks(unittest.TestCase):
         self.put("перенос пакета/references/quality.md", "# Synthetic resource\n")
         (pack / "tools").mkdir()
         shutil.copyfile(CHECKER, pack / "tools/check_foundation.py")
-        for name in ("pf-bootstrap", "pf-plan", "pf-maintain", "pf-quality", "pf-guides", "pf-ui-design", "pf-command-first", "pf-retrospective", "pf-memory-inventory", "pf-caveman"):
+        for name in ("pf-bootstrap", "pf-plan", "pf-maintain", "pf-quality", "pf-guides", "pf-ui-design", "pf-command-first", "pf-retrospective", "pf-memory-inventory", "pf-caveman", "pf-deep-research"):
             self.put(f"перенос пакета/skills/{name}/SKILL.md", f'---\nname: {name}\ndescription: "Synthetic relocation skill"\n---\n[resource](../../references/quality.md)\n')
         return pack
 
@@ -443,9 +443,9 @@ class FoundationChecks(unittest.TestCase):
         result = subprocess.run([sys.executable, "-I", "-B", str(pack / "tools/check_foundation.py"), "--pack"], cwd=KIT, capture_output=True, text=True, timeout=30)
         self.assertEqual(result.returncode, 1)
 
-    def test_pack_exact_ten_names_and_cli_input_failures(self):
+    def test_pack_exact_eleven_names_and_cli_input_failures(self):
         # Independent literal expectation: never import the implementation's set.
-        expected = {'pf-bootstrap', 'pf-plan', 'pf-maintain', 'pf-quality', 'pf-guides', 'pf-ui-design', 'pf-command-first', 'pf-retrospective', 'pf-memory-inventory', 'pf-caveman'}
+        expected = {'pf-bootstrap', 'pf-plan', 'pf-maintain', 'pf-quality', 'pf-guides', 'pf-ui-design', 'pf-command-first', 'pf-retrospective', 'pf-memory-inventory', 'pf-caveman', 'pf-deep-research'}
         pack = self.synthetic_pack()
         self.assertEqual({p.name for p in (pack / 'skills').iterdir() if p.is_dir()}, expected)
         self.assertEqual(self.cli('--pack', pack).returncode, 0)
@@ -476,7 +476,7 @@ class FoundationChecks(unittest.TestCase):
         extra.mkdir()
         (extra / 'SKILL.md').write_text('---\nname: pf-unrelated\ndescription: "Valid but unauthorized extra skill"\n---\n', encoding='utf-8')
         invalid_pack()
-        # Ten directories with a substituted name are not the ten named skills.
+        # Eleven directories with a substituted name are not the eleven named skills.
         command_first = pack / 'skills/pf-command-first'
         command_first.rename(self.root / 'held-command-first')
         invalid_pack()
@@ -484,6 +484,19 @@ class FoundationChecks(unittest.TestCase):
         (extra / 'SKILL.md').unlink()
         extra.rmdir()
         self.assertEqual(self.cli('--pack', pack).returncode, 0)
+
+    def test_deep_research_and_ux_references_have_no_private_contamination(self):
+        # Portable additions must not carry private machine/session markers.
+        forbidden = ('WVM', 'GigaAM', 'LocalAppData', 'validate_skill.py', 'PI GOAL UNFOCUSED')
+        deep_research = sorted(p for p in (KIT / 'pack/skills/pf-deep-research').rglob('*') if p.is_file())
+        ux_references = sorted((KIT / 'pack/skills/pf-ui-design/references').glob('ux-*.md'))
+        self.assertTrue(deep_research)
+        self.assertTrue(ux_references)
+        for file in deep_research + ux_references:
+            text = file.read_text(encoding='utf-8')
+            for token in forbidden:
+                with self.subTest(path=file.relative_to(KIT).as_posix(), token=token):
+                    self.assertNotIn(token, text)
 
     def test_source_not_shipped_exact_snapshots_and_relocated_cli(self):
         pack = self.source_pack()
@@ -756,7 +769,7 @@ class FoundationChecks(unittest.TestCase):
     def test_full_actual_pack_relocation_includes_methods_platforms_and_notices(self):
         pack = self.root / 'перенос всего pack'
         shutil.copytree(KIT / 'pack', pack)
-        expected = {'pf-bootstrap', 'pf-plan', 'pf-maintain', 'pf-quality', 'pf-guides', 'pf-ui-design', 'pf-command-first', 'pf-retrospective', 'pf-memory-inventory', 'pf-caveman'}
+        expected = {'pf-bootstrap', 'pf-plan', 'pf-maintain', 'pf-quality', 'pf-guides', 'pf-ui-design', 'pf-command-first', 'pf-retrospective', 'pf-memory-inventory', 'pf-caveman', 'pf-deep-research'}
         self.assertEqual({p.name for p in (pack / 'skills').iterdir() if p.is_dir()}, expected)
         for name in expected:
             self.assertTrue((pack / 'skills' / name / 'SKILL.md').is_file(), name)

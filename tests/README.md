@@ -20,21 +20,21 @@ interpreter; the tests do not need repository scratch files. No index writes. Se
 [checker contract and raw exits](../pack/tools/README.md).
 
 Полный прогон требует завершённого согласованного `pack/`. Во время параллельного
-редактирования положительный и отказные контракты десяти навыков проверяются отдельно,
+редактирования положительный и отказные контракты одиннадцати навыков проверяются отдельно,
 без чтения всего payload:
 
 ```text
 .venv/Scripts/python.exe -I -B -m unittest discover -s tests -p test_check_foundation.py -k test_pack_relocation_checks_actual_resources_not_cwd -v
-.venv/Scripts/python.exe -I -B -m unittest discover -s tests -p test_check_foundation.py -k test_pack_exact_ten_names_and_cli_input_failures -v
+.venv/Scripts/python.exe -I -B -m unittest discover -s tests -p test_check_foundation.py -k test_pack_exact_eleven_names_and_cli_input_failures -v
 .venv/Scripts/python.exe -I -B -m unittest discover -s tests -p test_check_foundation.py -k source_not_shipped -v
 .venv/Scripts/python.exe -I -B -m unittest discover -s tests -p test_check_foundation.py -k test_source04_filecite_exception_remains_path_and_raw_digest_scoped -v
 ```
 
-Первый тест использует синтетический пакет с десятью именами и удаляет ресурс,
+Первый тест использует синтетический пакет с одиннадцатью именами и удаляет ресурс,
 требуя exit1. Второй независимо проверяет точные имена, отсутствие каждого
-каталога/`SKILL.md`, лишний одиннадцатый и подмену имени при сохранении десяти
-каталогов: для каждого отказа нужен exit2. В 0.4.0 к прежним семи явно добавлены
-только `pf-retrospective`, `pf-memory-inventory`, `pf-caveman`; произвольное расширение
+каталога/`SKILL.md`, лишний двенадцатый и подмену имени при сохранении одиннадцати
+каталогов: для каждого отказа нужен exit2. В 0.4.0 к прежним семи были добавлены
+`pf-retrospective`, `pf-memory-inventory`, `pf-caveman`, а в 0.6.0 — `pf-deep-research`; произвольное расширение
 набора не разрешается. Source-specific семейство читает только 13 закреплённых
 оригиналов и собственные синтетические пакеты, не текущую работу других авторов.
 Тест source04 отдельно удерживает прежнюю privacy-границу. Это не полная приёмка
