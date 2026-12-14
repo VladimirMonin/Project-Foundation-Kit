@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1 · 2026-12-13
+
+- Add [plan-presentation](pack/skills/pf-plan/references/plan-presentation.md) to `pf-plan`: a cognitive-ergonomics protocol for presenting and agreeing a technical plan in chat — silent project-rule defaults, a reversibility filter for expensive-to-rework decisions only, plain-language numbered statements with visual air, a short horizontal Mermaid flow diagram only when a flow exists, console-first answering (`делай` · `раскрой N` · `N: свой вариант`) with honest `Nb` semantics, and `<details>` spoilers only where they render.
+- Link the protocol from [pf-plan](pack/skills/pf-plan/SKILL.md) step 8 (handoff) and add one working-cycle anchor to [AGENTS.md.tmpl](pack/templates/AGENTS.md.tmpl) for the same concise plan-agreement habit.
+- Attribute the plan-presentation idea to Lucas Meijer's `lplan` in [UPSTREAM](pack/UPSTREAM.md) as an independent Russian adaptation for PFK and console-first workflows; no verbatim text or third-party package is copied.
+- Preserve the eleven-skill `pf-*` contract, checker behavior and the 48-test suite unchanged; bump [VERSION](VERSION), both READMEs and the [ACCEPTANCE](docs/ACCEPTANCE.md) record.
+
 ## 0.6.0 · 2026-12-13
 
 - Add the eleventh named `pf-*` skill, conditional read-only [pf-deep-research](pack/skills/pf-deep-research/SKILL.md): a nine-stage evidence loop (clarify → object map → impact map → tracing → root causes → impact assessment → independent check → synthesis → stop) for complex or risky code areas before editing or planning. It never edits code and does not replace `pf-plan` for small obvious fixes; it links directly to the single owners [lifecycle](pack/references/lifecycle.md), [quality](pack/references/quality.md), [change-impact](pack/references/methods/change-impact.md) and the [research form](pack/templates/documents/research.md.tmpl), with three references on subject/impact maps, evidence/confidence and interview routing/report.
