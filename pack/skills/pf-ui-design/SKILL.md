@@ -2,7 +2,7 @@
 name: pf-ui-design
 description: "Проектировать и проверять ограниченный UI: вид и поведение."
 metadata:
-  version: "0.6.2"
+  version: "0.6.3"
   updated: "2026-12-18"
 ---
 

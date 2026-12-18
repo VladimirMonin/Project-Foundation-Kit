@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.3 · 2026-12-18
+
+- Update [pf-ui-design](pack/skills/pf-ui-design/SKILL.md) and [ux-visual-copy-audit](pack/skills/pf-ui-design/references/ux-visual-copy-audit.md) with layout, affordance, feedback-deduplication, and multi-screen QA funnel guidance:
+  - Equal-height sibling card rows, explicit dropdown/picker chevrons, and mandatory open-menu / context-menu states.
+  - Contrasting rounded-square icon badges (`1 px` border, ≥3:1 contrast) for OS tray/panel icons on unknown light/dark backgrounds.
+  - Single-primary-channel feedback rule (no competing toast + modal for the same event).
+  - Two-stage visual QA funnel guidance (low-res screening across full render sets → high-res targeted inspection against `UI Spec`).
+- Bump [VERSION](VERSION), both READMEs, [UPSTREAM](pack/UPSTREAM.md) header, and [ACCEPTANCE](docs/ACCEPTANCE.md).
+
 ## 0.6.2 · 2026-12-18
 
 - Update [pf-ui-design](pack/skills/pf-ui-design/SKILL.md) and its tool-agnostic UX references ([ux-spec-and-core](pack/skills/pf-ui-design/references/ux-spec-and-core.md) and [ux-visual-copy-audit](pack/skills/pf-ui-design/references/ux-visual-copy-audit.md)):
