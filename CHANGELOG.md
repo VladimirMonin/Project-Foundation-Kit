@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.4 · 2026-12-18
+
+- Add optional, model-agnostic 2-stage decision-model self-check funnel guidance across [pf-ui-design](pack/skills/pf-ui-design/references/ux-visual-copy-audit.md) and [pf-quality](pack/skills/pf-quality/SKILL.md): dry-run cost sizing & disposable staging, cheap per-item screening, targeted deep review with spec context, rubric false-positive hygiene, and mandatory direct verification of top signals without replacing deterministic tests or direct review.
+- Bump [VERSION](VERSION), both READMEs, [UPSTREAM](pack/UPSTREAM.md) header, `pf-quality`/`pf-ui-design` skill metadata, and [ACCEPTANCE](docs/ACCEPTANCE.md).
+
 ## 0.6.3 · 2026-12-18
 
 - Update [pf-ui-design](pack/skills/pf-ui-design/SKILL.md) and [ux-visual-copy-audit](pack/skills/pf-ui-design/references/ux-visual-copy-audit.md) with layout, affordance, feedback-deduplication, and multi-screen QA funnel guidance:
