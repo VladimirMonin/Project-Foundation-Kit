@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.2 · 2026-12-18
+
+- Update [pf-ui-design](pack/skills/pf-ui-design/SKILL.md) and its tool-agnostic UX references ([ux-spec-and-core](pack/skills/pf-ui-design/references/ux-spec-and-core.md) and [ux-visual-copy-audit](pack/skills/pf-ui-design/references/ux-visual-copy-audit.md)):
+  - Add two tooltip classes: Class A (short buttons/toggles ≤140–160 chars) and Class B for complex settings (three clean paragraphs separated by `\n\n` with no manual intra-paragraph `\n`: user effect without jargon needles → choice guide → safe default anchor).
+  - Add clarity principles ("forest before trees" 1-line group subtitle, "meaning lock", keeping non-technical users comfortable) and corresponding checks under User Lens.
+  - Replace the two-language-only rule with multi-locale support (`2–5+` languages without 2×N redraws): one canonical layout on the longest language (`RU`, +25–30% width reserve), character budgets in `UI Spec`, and a single overflow stress check.
+- Bump [VERSION](VERSION), both READMEs, [UPSTREAM](pack/UPSTREAM.md) header, and [ACCEPTANCE](docs/ACCEPTANCE.md).
+
 ## 0.6.1 · 2026-12-13
 
 - Add [plan-presentation](pack/skills/pf-plan/references/plan-presentation.md) to `pf-plan`: a cognitive-ergonomics protocol for presenting and agreeing a technical plan in chat — silent project-rule defaults, a reversibility filter for expensive-to-rework decisions only, plain-language numbered statements with visual air, a short horizontal Mermaid flow diagram only when a flow exists, console-first answering (`делай` · `раскрой N` · `N: свой вариант`) with honest `Nb` semantics, and `<details>` spoilers only where they render.
