@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.6 · 2026-12-19
+
+- Strengthen [quality](pack/references/quality.md), [pf-quality](pack/skills/pf-quality/SKILL.md), and [testing.md.tmpl](pack/templates/instructions/testing.md.tmpl) with three universal (project-agnostic) blind-spot prevention rules before major feature/release acceptance:
+  - **Adversarial User-Journey Audit:** independent read-only auditor (not the author) verifies real production code without taking tests or docs on faith across 5 axes — concurrent actions & interruptions, day-2 stateful scenarios, real end-to-end wiring/init order in the assembled root UI/entrypoint, live step/batch progress on real volume, and copy/status honesty against actual code behavior.
+  - **Day-2 Mutation Check:** stateful/indexed subsystems cannot pass on a single clean empty run — require building state, applying a live mutation (add/edit/delete record or toggle setting), and verifying honest operation or clear degradation without silent failure or discarding prior work.
+  - **Positive Execution Proof:** `0 ERROR`/`Traceback` is insufficient — structured logs/events must explicitly prove that the declared primary path executed, treating any undeclared silent fallback as `FAIL`.
+- Bump [VERSION](VERSION), both READMEs, [UPSTREAM](pack/UPSTREAM.md) header, `pf-quality` metadata, and [ACCEPTANCE](docs/ACCEPTANCE.md).
+
 ## 0.6.5 · 2026-12-19
 
 - Expand [ux-visual-copy-audit](pack/skills/pf-ui-design/references/ux-visual-copy-audit.md) and [desktop-pyside6](pack/skills/pf-ui-design/references/desktop-pyside6.md) with live human-eye visual QA lessons:
