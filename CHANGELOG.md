@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.5 · 2026-12-19
+
+- Expand [ux-visual-copy-audit](pack/skills/pf-ui-design/references/ux-visual-copy-audit.md) and [desktop-pyside6](pack/skills/pf-ui-design/references/desktop-pyside6.md) with live human-eye visual QA lessons:
+  - Spacing & layout discipline: explicit `6–8 px` vertical air around dynamic level/progress bars, compact centered action groups in empty/drop zones, aligned form label columns without starving long fields, zero awkward gaps before inline status pills, and start-of-string cursor positioning for long editable fields.
+  - Phase & theme hygiene: collapse or keep transparent inactive indicator slots on phase change (no leftover blank rectangles), enforce tonal separation for nested light-theme cards and subtle accent on the primary active card, keep temporary busy/blocked states calm (never alarm red), align header icon + title + compact version pill on one optical axis, and test live `light ↔ dark` theme switching without frozen local `setStyleSheet(...)` overrides.
+  - Stray off-layout widget guard for native desktop apps (assert zero visible off-layout children in headers/roots after async background bridge updates).
+  - Human-eye user checks (first-glance discoverability of primary controls, pluralization hygiene, no raw slugs or duplicate suffixes) and three mandatory veto criteria (`visual_hygiene_no_artifacts`, `contrast_and_affordance`, `task_discoverability_and_copy`) for the visual QA funnel.
+- Bump [VERSION](VERSION), both READMEs, [UPSTREAM](pack/UPSTREAM.md) header, `pf-ui-design` metadata, and [ACCEPTANCE](docs/ACCEPTANCE.md).
+
 ## 0.6.4 · 2026-12-18
 
 - Add optional, model-agnostic 2-stage decision-model self-check funnel guidance across [pf-ui-design](pack/skills/pf-ui-design/references/ux-visual-copy-audit.md) and [pf-quality](pack/skills/pf-quality/SKILL.md): dry-run cost sizing & disposable staging, cheap per-item screening, targeted deep review with spec context, rubric false-positive hygiene, and mandatory direct verification of top signals without replacing deterministic tests or direct review.
