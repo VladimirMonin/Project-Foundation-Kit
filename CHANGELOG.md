@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.7 · 2026-12-20
+
+- Add the universal (project-agnostic) **7-axis common-sense tester algorithm for the planning stage** (before writing code) to [pf-plan](pack/skills/pf-plan/SKILL.md), [planning.md.tmpl](pack/templates/instructions/planning.md.tmpl), [testing.md.tmpl](pack/templates/instructions/testing.md.tmpl), and [testing-strategy.md.tmpl](pack/templates/foundation/testing-strategy.md.tmpl): real environment vs dev mocks/AOT-obfuscated artifacts, day-2 life at real disk volume, feature/shared-resource collisions, visual/localization edges, UI responsiveness & copy honesty, Positive Execution Proof in structured logs, and live-UI parity in guides/smoke. A planning matrix generated before code must cover all seven axes (non-applicable ones marked `N/A` with reason).
+- Add universal **obfuscation / ahead-of-time Python compilation limits** rules to [pf-quality](pack/skills/pf-quality/SKILL.md) and [testing.md.tmpl](pack/templates/instructions/testing.md.tmpl): f-string `<= 55` JoinedStr parts, `+` chains `<= 100` links, no nested kwonly-default `def`/`lambda`, no `return`/`continue` inside deeply nested `with` in loops/try/with — plus mandatory AST guard tests for every caught codegen bug and a live smoke of the built obfuscated artifact without env overrides.
+- Bump [VERSION](VERSION), both READMEs, [UPSTREAM](pack/UPSTREAM.md) header, `pf-plan`/`pf-quality` metadata, and [ACCEPTANCE](docs/ACCEPTANCE.md).
+
 ## 0.6.6 · 2026-12-19
 
 - Strengthen [quality](pack/references/quality.md), [pf-quality](pack/skills/pf-quality/SKILL.md), and [testing.md.tmpl](pack/templates/instructions/testing.md.tmpl) with three universal (project-agnostic) blind-spot prevention rules before major feature/release acceptance:

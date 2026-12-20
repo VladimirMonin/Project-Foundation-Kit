@@ -1,5 +1,16 @@
 # Проверки и ограничения
 
+## Проверка 0.6.7 · 2026-12-20
+
+Выпуск 0.6.7: в [pf-plan](../pack/skills/pf-plan/SKILL.md), [planning.md.tmpl](../pack/templates/instructions/planning.md.tmpl), [testing.md.tmpl](../pack/templates/instructions/testing.md.tmpl) и [testing-strategy.md.tmpl](../pack/templates/foundation/testing-strategy.md.tmpl) перенесён универсальный (project-agnostic) 7-осевой алгоритм здравого смысла тестировщика на этапе планирования до написания кода (реальная среда против dev-моков/обфусцированного артефакта, «второй день» и объём, столкновение общих ресурсов, визуальные/локализационные края, отзывчивость UI и честность копирайта, `Positive Execution Proof` в логах, паритет живого UI). В [pf-quality](../pack/skills/pf-quality/SKILL.md) и [testing.md.tmpl](../pack/templates/instructions/testing.md.tmpl) добавлены универсальные правила защиты от лимитов обфускации/ahead-of-time компиляции Python: f-string `<= 55` частей, `+`-цепочки `<= 100` звеньев, запрет вложенных `def`/`lambda` с keyword-only дефолтами и `return`/`continue` в глубоко вложенном `with`+цикле, обязательные AST-гварды и живой smoke собранного артефакта без env-обходов. Контракт одиннадцати именованных `pf-*` навыков и тестовый контур не менялись.
+
+| Проверка | Фактическое наблюдение | Граница |
+|---|---|---|
+| Полный unittest | **48/48 (`61.350s`), exit 0**, без failures/errors/skips (включая `test_portable_text_has_no_source_project_or_machine_identity` и `test_full_actual_pack_relocation_includes_methods_platforms_and_notices`) | Один набор, не сумма повторов и не испытание поведения модели |
+| Полный `--pack` | **94 ресурса, exit 0**, без errors (`checked=94`) | Прежние три Bases, пять wiki-навигаций и 184 исторических употребления — `not_checked`; внешние ссылки сетью не проверялись |
+
+**Явные ограничения этой проверки: модельные прогоны и GUI — NOT_RUN; автообнаружение навыков живым клиентом не проверялось; Obsidian и `.base`-представления не открывались.**
+
 ## Проверка 0.6.6 · 2026-12-19
 
 Выпуск 0.6.6: усилены [quality](../pack/references/quality.md), [pf-quality](../pack/skills/pf-quality/SKILL.md) и [testing.md.tmpl](../pack/templates/instructions/testing.md.tmpl) тремя универсальными (project-agnostic) правилами против слепых зон перед приёмкой крупной фичи или релиза: независимый read-only скептический аудит глазами живого пользователя (`Adversarial User-Journey Audit` по 5 жизненным осям), проверка «мутации второго дня» (`Day-2 Mutation Check`) для stateful/индексируемых подсистем и позитивное доказательство исполнения (`Positive Execution Proof` в структурированных логах/событиях с `FAIL` на любой неоговорённый тихий fallback). Контракт одиннадцати именованных `pf-*` навыков и тесты не менялись.
